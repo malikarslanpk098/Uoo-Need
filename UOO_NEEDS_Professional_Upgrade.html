@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="google-site-verification" content="Qty0aW-07BdTipVl9ftGzSHyKJ-irm7D3bDPzEbdZZ8" />
+    <meta name="description" content="UOO NEEDS connects people with trusted local service professionals across Pakistan. Kamm Kar local services marketplace." />
+    <meta name="theme-color" content="#065f46" />
+    <title>UOO NEEDS | Kamm Kar</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23087f5b' d='M32 3 57 13v18C57 45 47 56 32 62 17 56 7 45 7 31V13z'/%3E%3Cpath fill='white' d='M18 20v14q0 13 14 13t14-13V20h-8v14q0 6-6 6t-6-6V20z'/%3E%3C/svg%3E" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        .loader { border-top-color: #059669; animation: spinner 1.5s linear infinite; }
+        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .page-section { min-height: 80vh; }
+        .blue-tick { color: #1d9bf0; margin-left: 4px; font-size: 0.9em; }
+        .pinned-badge { background: #fef3c7; color: #92400e; padding: 2px 12px; border-radius: 99px; font-size: 10px; font-weight: 800; border: 1px solid #f59e0b; }
+        .verified-badge { background: #d1fae5; color: #065f46; padding: 2px 12px; border-radius: 99px; font-size: 10px; font-weight: 800; }
+        .floating-support { position: fixed; bottom: 30px; right: 30px; z-index: 1000; background: #25D366; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2); cursor: pointer; transition: all 0.3s ease; }
+        .floating-support:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+        .profile-stats-card { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+        .referral-card { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); }
+        .copy-btn { transition: all 0.2s ease; }
+        .copy-btn:active { transform: scale(0.95); }
+        .scroll-to-top { position: fixed; bottom: 30px; left: 30px; z-index: 1000; background: #059669; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .scroll-to-top:hover { transform: translateY(-3px); background: #047857; }
+        .category-card { transition: all 0.3s ease; }
+        .category-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .worker-card { transition: all 0.3s ease; cursor: pointer; }
+        .worker-card:hover { transform: translateY(-5px); }
+        .gradient-text { background: linear-gradient(135deg, #059669, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-pattern { background-image: radial-gradient(#10b981 1px, transparent 1px); background-size: 30px 30px; }
+        .image-preview { position: relative; display: inline-block; }
+        .image-preview .remove-img { position: absolute; top: -8px; right: -8px; background: red; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; }
+        .gallery-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; display: none; align-items: center; justify-content: center; flex-direction: column; }
+        .gallery-modal.active { display: flex; }
+        .gallery-img { max-width: 90vw; max-height: 80vh; object-fit: contain; }
+        .gallery-close { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; cursor: pointer; }
+        .gallery-prev, .gallery-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; padding: 16px; cursor: pointer; font-size: 24px; border-radius: 50%; }
+        .gallery-prev { left: 20px; }
+        .gallery-next { right: 20px; }
+        .upload-progress { transition: width 0.3s ease; }
+    </style>
+
+    <style id="premium-upgrade">
+      :root{--brand:#087f5b;--ink:#102a24;--line:#e5eee9}
+      html{scroll-behavior:smooth} body{background:#f4f8f6;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+      nav{background:rgba(5,75,56,.97)!important;backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.12)}
+      main{max-width:1440px!important}.page-section{min-height:72vh}
+      .category-card{border-color:#e5eee9!important;border-radius:22px!important}
+      .category-card:hover{border-color:#a7e4cb!important;box-shadow:0 18px 45px rgba(8,127,91,.12)!important}
+      .worker-card{border:1px solid #e5eee9!important;border-radius:24px!important;box-shadow:0 8px 28px rgba(15,50,38,.055)!important}
+      .worker-card:hover{box-shadow:0 20px 48px rgba(15,50,38,.12)!important;border-color:#a7e4cb!important}
+      input,select,textarea{transition:border-color .18s ease,box-shadow .18s ease}
+      input:focus,select:focus,textarea:focus{border-color:#34a77e!important;box-shadow:0 0 0 4px rgba(16,185,129,.10)!important}
+      button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+      button:active{transform:translateY(1px)}
+      #page-home>div:first-child{background:linear-gradient(135deg,#fff 0%,#f0fbf6 58%,#e5f7ef 100%)!important;border:1px solid #dcefe5!important;border-radius:32px!important;box-shadow:0 24px 70px rgba(8,127,91,.08)!important}
+      .gradient-text{background:linear-gradient(110deg,#087f5b,#10b981 55%,#65c99c)!important;-webkit-background-clip:text!important}
+      .profile-stats-card{background:linear-gradient(120deg,#087f5b,#064e3b)!important}
+      .referral-card{background:linear-gradient(120deg,#0f766e,#2563eb)!important}
+      .floating-support{box-shadow:0 12px 30px rgba(37,211,102,.3)}
+      .premium-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:99px;background:#e6f7ef;color:#087f5b;font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+      .detail-overlay{position:fixed;inset:0;background:rgba(4,22,17,.72);z-index:1500;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}
+      .detail-overlay.active{display:flex}.detail-dialog{background:#fff;border-radius:28px;max-width:850px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 35px 100px rgba(0,0,0,.28)}
+      .detail-thumb{height:88px;width:112px;object-fit:cover;border-radius:12px;border:2px solid transparent;cursor:pointer}
+      .detail-thumb.active{border-color:#059669}
+      @media(max-width:640px){.floating-support{right:16px;bottom:16px;width:54px;height:54px}.scroll-to-top{left:16px;bottom:18px;width:44px;height:44px}#page-home>div:first-child{padding-top:52px!important;padding-bottom:52px!important}.detail-dialog{border-radius:20px}}
+    </style>
+    <style id="uoo-brand-and-promo-polish">
+      .brand-lockup{min-width:142px;text-decoration:none;color:#fff}.brand-main{font-size:clamp(19px,2vw,25px);font-weight:950;letter-spacing:.13em;line-height:1.05}.brand-sub{font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#a7f3d0;margin-top:5px}
+      .feature-post-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;min-height:40px;letter-spacing:.01em;box-shadow:0 7px 18px rgba(217,119,6,.2)}.feature-post-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(217,119,6,.28)}
+      .promo-dialog{box-shadow:0 35px 100px rgba(0,0,0,.28);border:1px solid #f1f5f9}.promo-plan{padding:20px 14px;border:1px solid #fde68a;background:linear-gradient(145deg,#fffbeb,#fff);border-radius:18px;color:#92400e;transition:.2s}.promo-plan:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(217,119,6,.14)}.promo-plan-best{border-color:#a7f3d0;background:linear-gradient(145deg,#ecfdf5,#fff);color:#065f46}
+      @media(max-width:640px){.brand-main{font-size:19px}.brand-sub{font-size:9px}.feature-post-btn{width:100%}}
+    </style>
+
+
+<style id="uoo-complete-visual-refresh">
+:root{--uoo-ink:#102b25;--uoo-muted:#687d76;--uoo-green:#087f5b;--uoo-line:#e4eee9;--uoo-shadow:0 18px 55px rgba(12,54,39,.09)}
+body{background:#f5f8f6!important;color:var(--uoo-ink);letter-spacing:-.012em}
+#main-content{max-width:1380px!important;padding-top:28px!important;padding-bottom:64px!important}
+nav{padding:13px max(18px,calc((100vw - 1380px)/2))!important;background:rgba(5,67,49,.97)!important;box-shadow:0 10px 35px rgba(5,48,35,.16)!important}
+nav>.container{max-width:1380px}
+.brand-lockup{display:flex;align-items:center;gap:11px;min-width:0;color:white;text-decoration:none}
+.uoo-mark{width:46px;height:46px;display:grid;place-items:center;flex:0 0 46px;border-radius:15px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 7px 20px rgba(0,0,0,.12)}
+.uoo-mark svg{width:37px;height:37px;display:block}
+.brand-copy{display:flex;flex-direction:column;gap:4px}
+.brand-main{font-size:21px!important;line-height:1!important;font-weight:950;letter-spacing:.105em!important;color:#fff}
+.brand-sub{font-size:8px!important;line-height:1.2;font-weight:800;letter-spacing:.17em!important;color:#a7f3d0!important;margin:0!important}
+nav .hidden.md\\:flex>button{font-size:13px;border-radius:12px;padding:10px 12px}
+nav .hidden.md\\:flex>button:hover{background:rgba(255,255,255,.1)}
+#mobile-menu{background:#064e3b!important;border:1px solid rgba(255,255,255,.12)}
+#page-home>div:first-child{position:relative;isolation:isolate;overflow:hidden;text-align:left!important;padding:clamp(38px,6vw,82px)!important;border-radius:34px!important;background:radial-gradient(circle at 88% 18%,rgba(16,185,129,.14),transparent 28%),linear-gradient(125deg,#fff 0%,#f2fbf6 58%,#e5f7ef 100%)!important;border:1px solid #dcefe5!important;box-shadow:0 24px 70px rgba(8,77,54,.09)!important}
+#page-home>div:first-child:after{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-105px;bottom:-180px;border:1px solid rgba(8,127,91,.13);border-radius:50%;box-shadow:0 0 0 35px rgba(8,127,91,.035),0 0 0 75px rgba(8,127,91,.025)}
+#page-home>div:first-child>.relative{max-width:950px}
+#page-home>div:first-child .inline-block{border:1px solid #ccebdc;letter-spacing:.12em;font-size:10px!important;padding:9px 14px!important}
+#page-home h2{font-size:clamp(42px,6.4vw,76px)!important;line-height:1.04!important;letter-spacing:-.055em!important;color:#12362b!important;margin-bottom:20px!important}
+#page-home h2 .gradient-text{background:linear-gradient(100deg,#087f5b,#13a878 58%,#54bd91)!important;-webkit-background-clip:text!important}
+#page-home>div:first-child p{color:#60776d!important;line-height:1.8!important;max-width:610px!important}
+#home-search{min-height:54px!important;background:transparent!important}
+#page-home>div:first-child .max-w-2xl.mx-auto.flex{max-width:760px!important;margin-left:0!important;background:#fff!important;border:1px solid #dcebe3!important;border-radius:18px!important;padding:7px!important;box-shadow:0 12px 32px rgba(12,54,39,.08)!important}
+#page-home>div:first-child .max-w-2xl.mx-auto.flex button{border-radius:13px!important;padding-left:27px!important;padding-right:27px!important}
+#page-home>div:first-child .flex.flex-wrap.justify-center{justify-content:flex-start!important;gap:34px!important}
+#page-home>div:first-child .flex.flex-wrap.justify-center>div{text-align:left!important;min-width:105px}
+#page-home>div:first-child .flex.flex-wrap.justify-center span{font-size:27px!important;letter-spacing:-.04em}
+#page-home>div:first-child .flex.flex-wrap.justify-center p{font-size:11px!important;margin-top:2px!important}
+.category-card{border:1px solid var(--uoo-line)!important;border-radius:20px!important;padding:19px 12px!important;box-shadow:0 6px 22px rgba(15,50,38,.035)!important}
+.category-card>div{width:52px!important;height:52px!important;border-radius:17px!important}
+.category-card h4{font-size:12px!important;color:#18392e}.category-card p{font-size:10px!important}
+.worker-card{border:1px solid var(--uoo-line)!important;border-radius:23px!important;overflow:hidden;background:#fff!important;box-shadow:0 8px 28px rgba(15,50,38,.055)!important}
+.worker-card:hover{transform:translateY(-5px);box-shadow:0 22px 48px rgba(15,50,38,.12)!important}
+.uoo-process-section{margin:76px 0 26px;padding:clamp(26px,4vw,48px);border-radius:30px;background:linear-gradient(135deg,#0a4936,#0b6549);color:white;position:relative;overflow:hidden}
+.uoo-process-section:after{content:"";position:absolute;right:-80px;top:-160px;width:330px;height:330px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025);pointer-events:none}
+.uoo-section-heading{position:relative;z-index:1;max-width:650px;margin-bottom:28px}
+.uoo-eyebrow{font-size:10px;font-weight:900;letter-spacing:.18em;color:#9be7c3}
+.uoo-section-heading h3{font-size:clamp(25px,3.2vw,38px);font-weight:950;line-height:1.15;letter-spacing:-.04em;margin:10px 0;color:white}
+.uoo-section-heading h3 span{color:#8ce0b7}.uoo-section-heading p{font-size:14px;color:#c4e4d5;line-height:1.7}
+.uoo-process-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.uoo-process-card{position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;min-height:190px;backdrop-filter:blur(8px)}
+.uoo-step-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#d9f8e8;color:#087f5b;font-size:18px;margin-bottom:20px}
+.uoo-step-no{position:absolute;right:20px;top:20px;color:rgba(255,255,255,.38);font-weight:900;font-size:12px;letter-spacing:.1em}
+.uoo-process-card h4{font-weight:900;font-size:16px;margin-bottom:7px;color:#fff}
+.uoo-process-card p{font-size:12px;line-height:1.7;color:#c7e3d5}
+#page-hire h2,#page-blog h2{letter-spacing:-.045em}
+#page-hire .bg-white,#page-post-gig .bg-white,#page-auth .bg-white{border-color:var(--uoo-line)!important;box-shadow:var(--uoo-shadow)!important}
+#page-post-gig>div,#page-auth>div{border-radius:28px!important}
+input,select,textarea{border-radius:13px!important}
+.profile-stats-card,.referral-card{border-radius:25px!important;box-shadow:0 18px 45px rgba(15,50,38,.13)!important}
+.detail-dialog,.promo-dialog{border-radius:26px!important}
+.uoo-footer{background:#082f25;color:#d7e9df;padding:44px 20px 26px;margin-top:20px}
+.uoo-footer-inner{max-width:1250px;margin:0 auto;text-align:center}
+.uoo-footer-brand{display:flex;justify-content:center;align-items:center;gap:12px}
+.uoo-footer-brand .uoo-mark{width:43px;height:43px;flex-basis:43px}
+.uoo-footer-brand>div{display:flex;flex-direction:column;text-align:left;gap:4px}
+.uoo-footer-brand strong{font-size:19px;letter-spacing:.13em;color:#fff}
+.uoo-footer-brand>div span{font-size:8px;letter-spacing:.16em;font-weight:800;color:#8ddbb5}
+.uoo-footer-inner>p{font-size:13px;color:#a9c9b8;margin:16px auto 18px;max-width:480px;line-height:1.7}
+.uoo-footer-links{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;margin:20px 0 25px}
+.uoo-footer-links button{font-size:12px;color:#e3f2e9}.uoo-footer-links button:hover{color:#8ce0b7}
+.uoo-footer-inner>small{display:block;border-top:1px solid rgba(255,255,255,.12);padding-top:19px;color:#8eac9c;font-size:10px}
+.floating-support{width:56px!important;height:56px!important;right:24px!important;bottom:24px!important}
+.scroll-to-top{width:46px!important;height:46px!important;left:24px!important;bottom:24px!important}
+@media(max-width:767px){
+ #main-content{padding:16px!important;padding-top:18px!important}nav{padding:10px 15px!important}
+ .uoo-mark{width:41px;height:41px;flex-basis:41px;border-radius:13px}.uoo-mark svg{width:33px;height:33px}
+ .brand-main{font-size:18px!important}.brand-sub{font-size:7px!important;letter-spacing:.12em!important}
+ #page-home>div:first-child{text-align:center!important;padding:42px 21px!important;border-radius:25px!important}
+ #page-home>div:first-child>.relative{margin:auto}#page-home h2{font-size:clamp(39px,11vw,56px)!important}
+ #page-home>div:first-child .max-w-2xl.mx-auto.flex{margin-left:auto!important}
+ #page-home>div:first-child .flex.flex-wrap.justify-center{justify-content:center!important;gap:19px!important}
+ #page-home>div:first-child .flex.flex-wrap.justify-center>div{text-align:center!important;min-width:calc(50% - 12px)}
+ .uoo-process-section{margin-top:50px;border-radius:24px;padding:25px 19px}
+ .uoo-process-grid{grid-template-columns:1fr;gap:10px}.uoo-process-card{min-height:0;padding:18px}
+ .uoo-step-icon{margin-bottom:13px}.floating-support{right:15px!important;bottom:15px!important}.scroll-to-top{left:15px!important;bottom:15px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body class="bg-slate-50 font-sans text-slate-900">
+
+    <!-- LOADING OVERLAY -->
+    <div id="loading-overlay" class="fixed inset-0 bg-white z-[100] flex items-center justify-center">
+        <div class="loader w-12 h-12 border-4 border-slate-200 rounded-full"></div>
+    </div>
+
+    <!-- FLOATING SUPPORT BUTTON -->
+    <div class="floating-support" onclick="openSupportChat()">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+    </div>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <div class="scroll-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up text-white text-xl"></i>
+    </div>
+
+    <!-- GALLERY MODAL -->
+    <div id="gallery-modal" class="gallery-modal">
+        <span class="gallery-close" onclick="closeGallery()">&times;</span>
+        <button class="gallery-prev" onclick="prevGalleryImage()">&#10094;</button>
+        <img id="gallery-img" class="gallery-img" src="" alt="">
+        <button class="gallery-next" onclick="nextGalleryImage()">&#10095;</button>
+        <div id="gallery-counter" class="absolute bottom-5 left-0 right-0 text-center text-white bg-black/50 py-2 rounded-full mx-auto w-32">1 / 1</div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="sticky top-0 z-50 bg-emerald-700 text-white shadow-xl p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" onclick="showPage('home');return false" class="brand-lockup" aria-label="UOO NEEDS Kamm Kar home"><span class="uoo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><defs><linearGradient id="uooGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><path d="M32 4 55 13v17c0 14-9 24-23 30C18 54 9 44 9 30V13L32 4Z" fill="url(#uooGrad)"/><path d="M20 21v13c0 7 4 11 12 11s12-4 12-11V21h-7v13c0 3-1 5-5 5s-5-2-5-5V21h-7Z" fill="#fff"/><path d="m43 15 6 6-5 5-6-6 5-5Z" fill="#fbbf24"/></svg></span><span class="brand-copy"><span class="brand-main">UOO NEEDS</span><span class="brand-sub">KAMM KAR · LOCAL SERVICES</span></span></a>
+            <div class="hidden md:flex space-x-6 items-center font-bold">
+                <button onclick="showPage('home')" class="hover:text-emerald-200 transition px-3 py-2 rounded-lg hover:bg-emerald-600/30">Home</button>
+                <button onclick="showPage('hire')" class="hover:text-emerald-200 transition px-3 py-2 rounded-lg hover:bg-emerald-600/30">Find Workers</button>
+                <button onclick="showPage('profile')" class="hover:text-emerald-200 transition px-3 py-2 rounded-lg hover:bg-emerald-600/30">
+                    <i class="fas fa-user-circle mr-1"></i> My Gigs
+                </button>
+                <button onclick="showPage('referral')" class="hover:text-emerald-200 transition px-3 py-2 rounded-lg hover:bg-emerald-600/30">
+                    <i class="fas fa-share-alt mr-1"></i> Refer & Invite
+                </button>
+                <button onclick="showPage('blog')" class="hover:text-emerald-200 transition px-3 py-2 rounded-lg hover:bg-emerald-600/30">
+                    <i class="fas fa-newspaper mr-1"></i> Tips
+                </button>
+                <button onclick="checkAdminCode()" class="bg-red-500/20 px-3 py-1 rounded-lg text-red-100 hover:bg-red-500/40 border border-red-400/30">
+                    <i class="fas fa-user-shield mr-1"></i> Admin
+                </button>
+                <div id="auth-buttons-desktop" class="flex items-center space-x-4"></div>
+            </div>
+            <button class="md:hidden text-2xl" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-emerald-800 p-4 mt-2 space-y-3 rounded-2xl shadow-inner">
+            <button onclick="showPage('home'); toggleMobileMenu()" class="block w-full text-left py-3 px-4 rounded-xl hover:bg-emerald-700 transition"> Home</button>
+            <button onclick="showPage('hire'); toggleMobileMenu()" class="block w-full text-left py-3 px-4 rounded-xl hover:bg-emerald-700 transition"> Find Workers</button>
+            <button onclick="showPage('profile'); toggleMobileMenu()" class="block w-full text-left py-3 px-4 rounded-xl hover:bg-emerald-700 transition"> My Gigs</button>
+            <button onclick="showPage('referral'); toggleMobileMenu()" class="block w-full text-left py-3 px-4 rounded-xl hover:bg-emerald-700 transition"> Refer & Invite</button>
+            <button onclick="showPage('blog'); toggleMobileMenu()" class="block w-full text-left py-3 px-4 rounded-xl hover:bg-emerald-700 transition"> Tips</button>
+            <button onclick="checkAdminCode(); toggleMobileMenu()" class="block w-full text-left py-3 px-4 rounded-xl bg-red-600/30 text-red-200 font-bold">️ Admin</button>
+            <div id="auth-buttons-mobile" class="space-y-3 pt-3"></div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="container mx-auto p-4 md:p-6">
+
+        <!-- AUTH PAGE -->
+        <section id="page-auth" class="page-section hidden">
+            <div class="max-w-md mx-auto bg-white p-8 rounded-3xl shadow-2xl mt-10 border border-slate-100">
+                <div class="text-center mb-8">
+                    <i class="fas fa-tools text-5xl text-emerald-600 mb-3"></i>
+                    <h2 class="text-2xl font-black">Welcome to UOO NEEDS</h2>
+                    <p class="text-slate-400 text-sm">Pakistan's trusted local services platform</p>
+                </div>
+                <div class="flex justify-center mb-8 bg-slate-100 p-1.5 rounded-2xl">
+                    <button onclick="toggleAuthMode('login')" id="btn-login-mode" class="flex-1 py-3 rounded-xl font-black transition bg-white text-emerald-600 shadow-sm">Login</button>
+                    <button onclick="toggleAuthMode('signup')" id="btn-signup-mode" class="flex-1 py-3 rounded-xl font-black transition text-slate-500">Register</button>
+                </div>
+                <form onsubmit="handleAuth(event)" class="space-y-4">
+                    <div id="signup-fields" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-xs font-black text-slate-400 uppercase ml-1 mb-1">Full Name</label>
+                            <input type="text" id="auth-name" class="w-full border-2 border-slate-100 rounded-xl p-4 focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50" placeholder="Ahmed Raza">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-400 uppercase ml-1 mb-1">WhatsApp Number</label>
+                            <input type="tel" id="auth-phone" class="w-full border-2 border-slate-100 rounded-xl p-4 focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50" placeholder="03XXXXXXXXX">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-slate-400 uppercase ml-1 mb-1">Referral Code (Optional)</label>
+                            <input type="text" id="referral-code-input" placeholder="Friend ka referral code" class="w-full border-2 border-slate-100 rounded-xl p-4 focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50">
+                            <p class="text-[10px] text-slate-400 mt-1"><i class="fas fa-gift"></i> Kisi ne invite kiya? Unka code yahan daalein!</p>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-400 uppercase ml-1 mb-1">Email</label>
+                        <input type="email" id="auth-email" required class="w-full border-2 border-slate-100 rounded-xl p-4 focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50" placeholder="you@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-black text-slate-400 uppercase ml-1 mb-1">Password</label>
+                        <input type="password" id="auth-password" required class="w-full border-2 border-slate-100 rounded-xl p-4 focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50" placeholder="••••••••">
+                    </div>
+                    <button type="submit" id="auth-submit-btn" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-black text-lg hover:bg-emerald-700 shadow-xl transition-all active:scale-95">Continue</button>
+                </form>
+                <div class="mt-6 text-center">
+                    <p class="text-xs text-slate-400">By continuing, you agree to UOO NEEDS Terms & Privacy Policy</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOME SECTION -->
+        <section id="page-home" class="page-section">
+            <div class="text-center py-16 md:py-20 bg-white rounded-3xl shadow-sm mb-12 px-6 border border-slate-100 relative overflow-hidden">
+                <div class="absolute inset-0 hero-pattern opacity-5 pointer-events-none"></div>
+                <div class="relative z-10">
+                    <span class="inline-block bg-emerald-100 text-emerald-700 px-4 py-1.5 rounded-full text-sm font-black mb-4 shadow-sm">LOCAL SERVICES ACROSS PAKISTAN</span>
+                    <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-slate-800 mb-6 tracking-tight">Har Shehar,<br><span class="gradient-text">Har Kaam Asaan!</span></h2>
+                    <p class="text-slate-400 text-base md:text-xl max-w-2xl mx-auto mb-8 font-medium">Discover local service professionals, compare listings and contact providers across Pakistan</p>
+                    <div class="max-w-2xl mx-auto flex flex-col md:flex-row gap-3 p-2 bg-slate-50 rounded-2xl shadow-inner border border-slate-100">
+                        <input type="text" id="home-search" placeholder="Search by city, skill, or expert name..." class="flex-grow bg-transparent px-6 py-4 outline-none font-medium text-base">
+                        <button onclick="globalSearch()" class="bg-emerald-600 text-white px-8 py-4 rounded-xl font-black shadow-lg hover:bg-emerald-700 transition-all">Search Now</button>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-6 md:gap-12 mt-10 text-center">
+                        <div><span id="home-stat-experts" class="text-2xl md:text-3xl font-black text-emerald-600">0</span><p class="text-xs text-slate-400 mt-1">Verified Experts</p></div>
+                        <div><span id="home-stat-cities" class="text-2xl md:text-3xl font-black text-emerald-600">0</span><p class="text-xs text-slate-400 mt-1">Cities Listed</p></div>
+                        <div><span id="home-stat-members" class="text-2xl md:text-3xl font-black text-emerald-600">0</span><p class="text-xs text-slate-400 mt-1">Registered Members</p></div>
+                        <div><span id="home-stat-rating" class="text-2xl md:text-3xl font-black text-emerald-600">—</span><p class="text-xs text-slate-400 mt-1">Average Rating</p></div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-xl md:text-2xl font-black mb-6 text-slate-800 flex items-center gap-2">
+                <span class="w-8 h-1 bg-emerald-500 rounded-full"></span> Popular Services
+                <span class="text-xs font-normal text-slate-400">Trending this week</span>
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3 md:gap-4">
+                <div class="category-card bg-white p-4 md:p-5 rounded-2xl text-center shadow-sm hover:shadow-xl transition-all cursor-pointer border" onclick="filterByCategory('Electrician')"><div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center mx-auto mb-2 text-emerald-600 text-xl"><i class="fas fa-bolt"></i></div><h4 class="font-black text-xs">Electrician</h4><p class="text-[9px] text-slate-400 mt-1">Find local providers</p></div>
+                <div class="category-card bg-white p-4 md:p-5 rounded-2xl text-center shadow-sm hover:shadow-xl transition-all cursor-pointer border" onclick="filterByCategory('Plumber')"><div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-2 text-blue-600 text-xl"><i class="fas fa-faucet"></i></div><h4 class="font-black text-xs">Plumber</h4><p class="text-[9px] text-slate-400 mt-1">Find local providers</p></div>
+                <div class="category-card bg-white p-4 md:p-5 rounded-2xl text-center shadow-sm hover:shadow-xl transition-all cursor-pointer border" onclick="filterByCategory('Welder')"><div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center mx-auto mb-2 text-orange-600 text-xl"><i class="fas fa-fire"></i></div><h4 class="font-black text-xs">Welder</h4><p class="text-[9px] text-slate-400 mt-1">Find local providers</p></div>
+                <div class="category-card bg-white p-4 md:p-5 rounded-2xl text-center shadow-sm hover:shadow-xl transition-all cursor-pointer border" onclick="filterByCategory('Cleaner')"><div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center mx-auto mb-2 text-purple-600 text-xl"><i class="fas fa-broom"></i></div><h4 class="font-black text-xs">Cleaner</h4><p class="text-[9px] text-slate-400 mt-1">800+ experts</p></div>
+                <div class="category-card bg-white p-4 md:p-5 rounded-2xl text-center shadow-sm hover:shadow-xl transition-all cursor-pointer border" onclick="filterByCategory('Gardner')"><div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center mx-auto mb-2 text-green-600 text-xl"><i class="fas fa-leaf"></i></div><h4 class="font-black text-xs">Gardener</h4><p class="text-[9px] text-slate-400 mt-1">400+ experts</p></div>
+                <div class="category-card bg-white p-4 md:p-5 rounded-2xl text-center shadow-sm hover:shadow-xl transition-all cursor-pointer border" onclick="filterByCategory('Painter')"><div class="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center mx-auto mb-2 text-pink-600 text-xl"><i class="fas fa-paint-roller"></i></div><h4 class="font-black text-xs">Painter</h4><p class="text-[9px] text-slate-400 mt-1">700+ experts</p></div>
+                <div class="category-card bg-white p-4 md:p-5 rounded-2xl text-center shadow-sm hover:shadow-xl transition-all cursor-pointer border" onclick="filterByCategory('Carpenter')"><div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center mx-auto mb-2 text-amber-600 text-xl"><i class="fas fa-hammer"></i></div><h4 class="font-black text-xs">Carpenter</h4><p class="text-[9px] text-slate-400 mt-1">500+ experts</p></div>
+                <div class="category-card bg-white p-4 md:p-5 rounded-2xl text-center shadow-sm hover:shadow-xl transition-all cursor-pointer border" onclick="filterByCategory('AC Technician')"><div class="w-12 h-12 bg-cyan-50 rounded-xl flex items-center justify-center mx-auto mb-2 text-cyan-600 text-xl"><i class="fas fa-snowflake"></i></div><h4 class="font-black text-xs">AC Tech</h4><p class="text-[9px] text-slate-400 mt-1">300+ experts</p></div>
+            </div>
+
+            <section class="uoo-process-section" aria-labelledby="uoo-process-title">
+              <div class="uoo-section-heading"><span class="uoo-eyebrow">SIMPLE · LOCAL · CONVENIENT</span><h3 id="uoo-process-title">Get the right help in <span>three easy steps</span></h3><p>Find a local professional, review their listing and contact them directly.</p></div>
+              <div class="uoo-process-grid">
+                <article class="uoo-process-card"><span class="uoo-step-icon"><i class="fas fa-search"></i></span><span class="uoo-step-no">01</span><h4>Explore services</h4><p>Search by skill or city to discover service providers near you.</p></article>
+                <article class="uoo-process-card"><span class="uoo-step-icon"><i class="fas fa-clipboard-check"></i></span><span class="uoo-step-no">02</span><h4>Compare profiles</h4><p>Review experience, service details, photos and customer feedback.</p></article>
+                <article class="uoo-process-card"><span class="uoo-step-icon"><i class="fab fa-whatsapp"></i></span><span class="uoo-step-no">03</span><h4>Connect directly</h4><p>Contact the provider to discuss your work and agree on the details.</p></article>
+              </div>
+            </section>
+
+            <!-- Featured Workers -->
+            <div class="mt-16">
+                <h3 class="text-xl md:text-2xl font-black mb-6 text-slate-800 flex items-center gap-2">
+                    <span class="w-8 h-1 bg-emerald-500 rounded-full"></span> Featured Experts
+                    <span class="text-xs font-normal text-slate-400">Top rated professionals</span>
+                </h3>
+                <div id="featured-workers-list" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- HIRE SECTION -->
+        <section id="page-hire" class="page-section hidden">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-black text-slate-800">Available Experts</h2>
+                    <p class="text-slate-400 font-medium mt-1">Total <span id="worker-count" class="text-emerald-600 font-black">0</span> professionals ready to serve you</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <div class="bg-white px-4 py-2 rounded-xl shadow-sm border flex items-center gap-2">
+                        <i class="fas fa-city text-emerald-500 text-sm"></i>
+                        <select id="city-filter" onchange="applyFilters()" class="outline-none font-medium text-slate-700 bg-transparent text-sm min-w-[130px]">
+                            <option value="All">All Listed Cities</option>
+                        </select>
+                    </div>
+                    <div class="bg-white px-4 py-2 rounded-xl shadow-sm border flex items-center gap-2">
+                        <i class="fas fa-cog text-emerald-500 text-sm"></i>
+                        <select id="skill-filter" onchange="applyFilters()" class="outline-none font-medium text-slate-700 bg-transparent text-sm">
+                            <option value="All">All Skills</option>
+                            <option>Electrician</option><option>Plumber</option><option>Welder</option><option>Cleaner</option><option>Gardner</option><option>Painter</option><option>Carpenter</option><option>AC Technician</option><option>Other</option>
+                        </select>
+                    </div>
+                    <div class="bg-white px-4 py-2 rounded-xl shadow-sm border flex items-center gap-2">
+                        <i class="fas fa-sort-amount-down text-emerald-500 text-sm"></i>
+                        <select id="sort-filter" onchange="applyFilters()" class="outline-none font-medium text-slate-700 bg-transparent text-sm">
+                            <option value="default">Default</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Top Rated</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="worker-list"></div>
+        </section>
+
+        <!-- PROFILE PAGE -->
+        <section id="page-profile" class="page-section hidden">
+            <div class="max-w-6xl mx-auto">
+                <div class="profile-stats-card rounded-2xl p-6 md:p-8 text-white mb-8 shadow-xl">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                        <div class="flex items-center gap-5">
+                            <div class="relative w-20 h-20 shrink-0">
+                                <img id="profile-avatar" src="" class="w-20 h-20 rounded-full object-cover bg-white/20 border-2 border-white/60" alt="Profile photo">
+                                <label for="profile-photo-input" class="absolute -bottom-1 -right-1 bg-white text-emerald-700 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer shadow"><i class="fas fa-camera"></i></label>
+                                <input id="profile-photo-input" type="file" accept="image/*" class="hidden" onchange="uploadProfilePhoto(this)">
+                            </div>
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-black" id="profile-user-name">Loading...</h2>
+                                <p class="text-emerald-100 text-sm"><i class="fas fa-envelope mr-2"></i><span id="profile-user-email">-</span></p>
+                                <p class="text-emerald-100 text-sm mt-1"><i class="fab fa-whatsapp mr-2"></i><span id="profile-user-phone">Not added</span></p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 md:gap-8 text-center">
+                            <div><p class="text-2xl md:text-3xl font-black" id="profile-gig-count">0</p><p class="text-xs opacity-80">Total Gigs</p></div>
+                            <div><p class="text-2xl md:text-3xl font-black" id="profile-review-count">0</p><p class="text-xs opacity-80">Reviews</p></div>
+                            <div><p class="text-2xl md:text-3xl font-black" id="profile-avg-rating">0.0</p><p class="text-xs opacity-80"> Rating</p></div>
+                            <div><p class="text-2xl md:text-3xl font-black" id="profile-views-count">0</p><p class="text-xs opacity-80">Profile Views</p></div>
+                        </div>
+                        <button onclick="showPage('post-gig')" class="bg-white text-emerald-700 px-6 py-3 rounded-xl font-black hover:bg-emerald-50 transition-all shadow-md text-sm md:text-base">
+                            <i class="fas fa-plus-circle mr-2"></i> New Gig
+                        </button>
+                    </div>
+                </div>
+                <h3 class="text-xl md:text-2xl font-black mb-5 text-slate-800 flex items-center gap-3">
+                    <i class="fas fa-briefcase text-emerald-600"></i> My Service Listings
+                </h3>
+                <div id="my-gigs-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- REFERRAL SECTION -->
+        <section id="page-referral" class="page-section hidden">
+            <div class="max-w-4xl mx-auto">
+                <div class="referral-card rounded-2xl p-6 md:p-8 text-white mb-8 shadow-xl text-center">
+                    <i class="fas fa-users text-4xl md:text-5xl mb-4 opacity-90"></i>
+                    <h2 class="text-2xl md:text-4xl font-black mb-3">Invite Friends! </h2>
+                    <p class="text-base md:text-lg opacity-90">Share UOO NEEDS with your friends and help them find trusted local services</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white rounded-xl p-6 text-center shadow-md border">
+                        <i class="fas fa-link text-3xl text-emerald-600 mb-2"></i>
+                        <p class="text-slate-400 text-xs uppercase font-bold tracking-wide">Your Invite Code</p>
+                        <p class="text-2xl font-black font-mono tracking-wider mt-2" id="user-referral-code">------</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 text-center shadow-md border">
+                        <i class="fas fa-user-friends text-3xl text-blue-600 mb-2"></i>
+                        <p class="text-slate-400 text-xs uppercase font-bold tracking-wide">Friends Joined</p>
+                        <p class="text-3xl font-black text-blue-600 mt-2" id="total-referrals">0</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-xl border p-6 md:p-8 mb-8">
+                    <h3 class="text-xl md:text-2xl font-black mb-4 flex items-center gap-2">
+                        <i class="fas fa-share-alt text-emerald-600"></i> Share Your Invite Link
+                    </h3>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1 bg-slate-50 rounded-xl p-3 border-2 border-dashed border-emerald-300">
+                            <code id="referral-full-link" class="text-xs md:text-sm break-all text-emerald-700 font-mono">Loading...</code>
+                        </div>
+                        <button onclick="copyReferralLink()" class="copy-btn bg-emerald-600 text-white px-6 py-3 rounded-xl font-black hover:bg-emerald-700 transition-all flex items-center gap-2 justify-center text-sm">
+                            <i class="fas fa-copy"></i> Copy Link
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-3 mt-5 justify-center">
+                        <button onclick="shareOnWhatsApp()" class="bg-green-500 text-white px-5 py-2.5 rounded-xl font-black text-sm"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                        <button onclick="shareOnFacebook()" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-black text-sm"><i class="fab fa-facebook"></i> Facebook</button>
+                        <button onclick="shareOnTwitter()" class="bg-sky-500 text-white px-5 py-2.5 rounded-xl font-black text-sm"><i class="fab fa-twitter"></i> Twitter</button>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl p-6 md:p-8">
+                    <h3 class="text-lg md:text-xl font-black mb-5 flex items-center gap-2">
+                        <i class="fas fa-question-circle text-emerald-600"></i> How it Works?
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center"><div class="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center text-white text-xl font-black mx-auto mb-2">1</div><p class="font-black text-sm">Copy Invite Link</p><p class="text-xs text-slate-500">Apna unique invite link copy karein</p></div>
+                        <div class="text-center"><div class="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center text-white text-xl font-black mx-auto mb-2">2</div><p class="font-black text-sm">Share with Friends</p><p class="text-xs text-slate-500">WhatsApp, Facebook, Instagram par share karein</p></div>
+                        <div class="text-center"><div class="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center text-white text-xl font-black mx-auto mb-2">3</div><p class="font-black text-sm">Friends Join</p><p class="text-xs text-slate-500">Jab wo register karein to aapko credit milega</p></div>
+                    </div>
+                </div>
+                <div class="mt-8 bg-white rounded-2xl shadow-sm border p-6">
+                    <h3 class="text-lg md:text-xl font-black mb-4 flex items-center gap-2"><i class="fas fa-history text-emerald-600"></i> Invite History</h3>
+                    <div id="referral-history-list" class="space-y-3 max-h-64 overflow-y-auto"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOG / TIPS SECTION -->
+        <section id="page-blog" class="page-section hidden">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-black text-slate-800 mb-3"> Pro Tips for Success</h2>
+                <p class="text-slate-400 mb-8">Expert advice to grow your service business in Pakistan</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border hover:shadow-xl transition"><div class="bg-emerald-600 h-1.5"></div><div class="p-5"><div class="flex items-center gap-2 mb-3"><i class="fas fa-star text-yellow-500"></i><span class="text-xs font-black text-emerald-600 uppercase tracking-wide">PRO TIP</span></div><h3 class="font-black text-lg mb-2">Get Verified Badge</h3><p class="text-slate-500 text-sm mb-3">Verified experts get more customer trust. Submit your details for verification today!</p><button onclick="showPage('profile')" class="text-emerald-600 font-bold text-sm">Learn More →</button></div></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border"><div class="bg-emerald-600 h-1.5"></div><div class="p-5"><div class="flex items-center gap-2 mb-3"><i class="fas fa-camera text-blue-500"></i><span class="text-xs font-black text-emerald-600 uppercase tracking-wide">PRO TIP</span></div><h3 class="font-black text-lg mb-2">Add Photos of Your Work</h3><p class="text-slate-500 text-sm mb-3">Gigs with portfolio photos get more engagement. Show your best work!</p><button onclick="showPage('post-gig')" class="text-emerald-600 font-bold text-sm">Learn More →</button></div></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border"><div class="bg-emerald-600 h-1.5"></div><div class="p-5"><div class="flex items-center gap-2 mb-3"><i class="fas fa-clock text-orange-500"></i><span class="text-xs font-black text-emerald-600 uppercase tracking-wide">PRO TIP</span></div><h3 class="font-black text-lg mb-2">Quick Response Times</h3><p class="text-slate-500 text-sm mb-3">Respond to customer inquiries quickly to build trust and get more work!</p><button class="text-emerald-600 font-bold text-sm">Learn More →</button></div></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border"><div class="bg-emerald-600 h-1.5"></div><div class="p-5"><div class="flex items-center gap-2 mb-3"><i class="fas fa-tag text-green-500"></i><span class="text-xs font-black text-emerald-600 uppercase tracking-wide">PRO TIP</span></div><h3 class="font-black text-lg mb-2">Competitive Pricing</h3><p class="text-slate-500 text-sm mb-3">Check local market rates and price your services competitively.</p><button class="text-emerald-600 font-bold text-sm">Learn More →</button></div></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border"><div class="bg-emerald-600 h-1.5"></div><div class="p-5"><div class="flex items-center gap-2 mb-3"><i class="fas fa-star text-yellow-500"></i><span class="text-xs font-black text-emerald-600 uppercase tracking-wide">PRO TIP</span></div><h3 class="font-black text-lg mb-2">Collect Customer Reviews</h3><p class="text-slate-500 text-sm mb-3">After each job, politely ask customers to leave a review for your service!</p><button class="text-emerald-600 font-bold text-sm">Learn More →</button></div></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden border"><div class="bg-emerald-600 h-1.5"></div><div class="p-5"><div class="flex items-center gap-2 mb-3"><i class="fas fa-chart-line text-purple-500"></i><span class="text-xs font-black text-emerald-600 uppercase tracking-wide">PRO TIP</span></div><h3 class="font-black text-lg mb-2">Feature Your Post</h3><p class="text-slate-500 text-sm mb-3">Use featured promotion to appear at the top of search results!</p><button class="text-emerald-600 font-bold text-sm">Learn More →</button></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- POST GIG SECTION WITH IMAGE UPLOAD -->
+        <section id="page-post-gig" class="page-section hidden">
+            <div class="max-w-2xl mx-auto bg-white p-6 md:p-10 rounded-2xl md:rounded-3xl shadow-xl border border-slate-100">
+                <h2 class="text-2xl md:text-4xl font-black text-center mb-6 md:mb-8 text-slate-800">Post Your Service</h2>
+                <div class="space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div><label class="block text-xs font-black text-slate-400 uppercase mb-1">Full Name</label><input type="text" id="gig-name" placeholder="Ahmed Raza" class="w-full p-3 md:p-4 bg-slate-50 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 font-medium"></div>
+                        <div><label class="block text-xs font-black text-slate-400 uppercase mb-1">Service Type</label><select id="gig-skill" class="w-full p-3 md:p-4 bg-slate-50 rounded-xl"><option>Electrician</option><option>Plumber</option><option>Welder</option><option>Cleaner</option><option>Gardner</option><option>Painter</option><option>Carpenter</option><option>AC Technician</option><option>Other</option></select></div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div><label class="block text-xs font-black text-slate-400 uppercase mb-1">Experience (Years)</label><input type="number" id="gig-exp" placeholder="5" class="w-full p-3 md:p-4 bg-slate-50 rounded-xl"></div>
+                        <div><label class="block text-xs font-black text-slate-400 uppercase mb-1">Service Fee (Rs.)</label><input type="number" id="gig-price" placeholder="800" class="w-full p-3 md:p-4 bg-slate-50 rounded-xl"></div>
+                    </div>
+                    <div><label class="block text-xs font-black text-slate-400 uppercase mb-1">WhatsApp Number</label><input type="text" id="gig-phone" placeholder="03XXXXXXXXX" class="w-full p-3 md:p-4 bg-slate-50 rounded-xl"></div>
+                    <div><label class="block text-xs font-black text-slate-400 uppercase mb-1">About Your Service</label><textarea id="gig-bio" rows="3" placeholder="Tell customers about your experience and expertise..." class="w-full p-3 md:p-4 bg-slate-50 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500"></textarea></div>
+                    
+                    <!-- IMAGE UPLOAD SECTION -->
+                    <div>
+                        <label class="block text-xs font-black text-slate-400 uppercase mb-1">Upload Photos (Max 4)</label>
+                        <div class="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center bg-slate-50">
+                            <input type="file" id="gig-images" accept="image/*" multiple class="hidden" onchange="previewImages(this)">
+                            <button type="button" onclick="document.getElementById('gig-images').click()" class="bg-slate-200 text-slate-700 px-4 py-2 rounded-lg font-medium text-sm hover:bg-slate-300 transition">
+                                <i class="fas fa-upload mr-2"></i> Select Images
+                            </button>
+                            <p class="text-xs text-slate-400 mt-2">Upload up to 4 images (JPG, PNG) - First image will be thumbnail</p>
+                        </div>
+                        <div id="image-preview-container" class="flex flex-wrap gap-3 mt-3"></div>
+                        <div id="upload-progress-container" class="hidden mt-2">
+                            <div class="bg-slate-200 rounded-full h-2 overflow-hidden">
+                                <div id="upload-progress-bar" class="upload-progress bg-emerald-600 h-2 rounded-full" style="width: 0%"></div>
+                            </div>
+                            <p class="text-xs text-slate-500 text-center mt-1"><span id="upload-progress-text">0%</span> - Uploading...</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-black text-slate-400 uppercase mb-1">Your City</label>
+                        <div class="flex flex-col gap-2">
+                            <input type="text" id="manual-city-input" placeholder="Type your city name" class="w-full p-3 md:p-4 bg-slate-50 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500 font-medium" autocomplete="off">
+                            <select id="gig-city-select" class="w-full p-3 md:p-4 bg-slate-50 rounded-xl outline-none focus:ring-2">
+                                <option value="">-- OR Select from list --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="saveGigWithImages()" id="submit-gig-btn" class="w-full bg-emerald-600 text-white py-4 md:py-5 rounded-xl font-black text-lg hover:bg-emerald-700 shadow-lg transition-all active:scale-95 mt-4">
+                        Post Service <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN PANEL -->
+        <section id="page-admin" class="page-section hidden">
+            <div class="flex flex-col gap-6">
+                <div class="bg-gradient-to-r from-red-600 to-rose-700 p-6 md:p-10 rounded-2xl text-white flex justify-between items-center shadow-xl">
+                    <div><h2 class="text-2xl md:text-4xl font-black italic">UOO NEEDS Control</h2><p class="opacity-80 font-bold tracking-widest text-xs mt-1">OFFICIAL ADMIN PANEL</p></div>
+                    <i class="fas fa-fingerprint text-4xl md:text-5xl opacity-70"></i>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border">
+                    <div class="p-5 border-b flex flex-wrap justify-between items-center gap-3"><h3 class="font-black text-xl">Service Providers Management</h3><input type="text" id="admin-search" onkeyup="filterAdminTable(this.value)" placeholder="Search..." class="bg-slate-50 px-5 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-red-200 text-sm"></div>
+                    <div class="overflow-x-auto p-4"><table class="w-full text-left"><thead class="bg-slate-50 text-slate-400 text-[10px] font-black uppercase"><tr><th class="p-4">Provider</th><th>City</th><th>Verify</th><th>Promote</th><th>Account</th><th class="text-right">Action</th></tr></thead><tbody id="admin-worker-table"></tbody></table></div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border p-5"><h3 class="font-black text-lg mb-3">Platform Stats</h3><div class="grid grid-cols-2 md:grid-cols-4 gap-4"><div class="text-center p-3 bg-slate-50 rounded-xl"><p class="text-2xl font-black text-emerald-600" id="stat-total-users">0</p><p class="text-xs text-slate-400">Total Users</p></div><div class="text-center p-3 bg-slate-50 rounded-xl"><p class="text-2xl font-black text-emerald-600" id="stat-total-gigs">0</p><p class="text-xs text-slate-400">Total Listings</p></div><div class="text-center p-3 bg-slate-50 rounded-xl"><p class="text-2xl font-black text-emerald-600" id="stat-verified">0</p><p class="text-xs text-slate-400">Verified</p></div><div class="text-center p-3 bg-slate-50 rounded-xl"><p class="text-2xl font-black text-emerald-600" id="stat-referrals">0</p><p class="text-xs text-slate-400">Referrals</p></div></div></div>
+            </div>
+        </section>
+    </main>
+    <footer class="uoo-footer"><div class="uoo-footer-inner"><div class="uoo-footer-brand"><span class="uoo-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><defs><linearGradient id="uooGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><path d="M32 4 55 13v17c0 14-9 24-23 30C18 54 9 44 9 30V13L32 4Z" fill="url(#uooGrad)"/><path d="M20 21v13c0 7 4 11 12 11s12-4 12-11V21h-7v13c0 3-1 5-5 5s-5-2-5-5V21h-7Z" fill="#fff"/><path d="m43 15 6 6-5 5-6-6 5-5Z" fill="#fbbf24"/></svg></span><div><strong>UOO NEEDS</strong><span>KAMM KAR · LOCAL SERVICES</span></div></div><p>Connecting people with dependable local service professionals across Pakistan.</p><div class="uoo-footer-links"><button onclick="showPage('home')">Home</button><button onclick="showPage('hire')">Find Workers</button><button onclick="showPage('blog')">Helpful Tips</button><button onclick="showPage('post-gig')">List Your Service</button></div><small>© <span id="uoo-year"></span> UOO NEEDS. Built for local communities.</small></div></footer>
+
+    <div id="gig-detail-modal" class="detail-overlay" onclick="if(event.target===this)closeGigDetail()">
+      <div class="detail-dialog">
+        <div class="sticky top-0 z-10 flex justify-between items-center px-5 py-4 bg-white/95 backdrop-blur border-b">
+          <div><span class="premium-kicker">Professional profile</span><h3 class="font-black text-lg mt-1">Service details</h3></div>
+          <button onclick="closeGigDetail()" class="w-10 h-10 rounded-full bg-slate-100 text-slate-700 text-2xl" aria-label="Close">&times;</button>
+        </div>
+        <div id="gig-detail-content" class="p-5 md:p-7"></div>
+      </div>
+    </div>
+
+    <!-- MODALS -->
+    <div id="promo-modal" class="fixed inset-0 bg-slate-950/70 hidden z-[200] flex items-center justify-center p-4 backdrop-blur-sm"><div class="promo-dialog bg-white max-w-lg w-full p-7 md:p-8 rounded-3xl text-center"><div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4"><i class="fas fa-bullhorn text-2xl"></i></div><span class="premium-kicker">Post promotion</span><h3 class="text-2xl font-black mt-3 text-slate-900">Feature Your Post</h3><p class="text-sm text-slate-500 mt-2 mb-5">Choose a promotion period. Your WhatsApp request will include your selected post and plan.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5"><button onclick="selectPromoPlan('1 Week',500)" class="promo-plan"><span class="block text-xs uppercase tracking-widest text-amber-700 font-black">7 days</span><strong class="block text-2xl mt-1">Rs. 500</strong><span class="block text-xs text-slate-500 mt-1">One week promotion</span></button><button onclick="selectPromoPlan('1 Month',1500)" class="promo-plan promo-plan-best"><span class="block text-xs uppercase tracking-widest text-emerald-700 font-black">30 days</span><strong class="block text-2xl mt-1">Rs. 1,500</strong><span class="block text-xs text-slate-500 mt-1">One month promotion</span></button></div><button onclick="closePromoModal()" class="mt-2 text-sm font-bold text-slate-400 hover:text-slate-700">Cancel</button></div></div>
+    <div id="admin-login-modal" class="fixed inset-0 bg-black/70 hidden z-[200] flex items-center justify-center"><div class="bg-white p-6 rounded-2xl text-center"><i class="fas fa-shield-alt text-4xl text-red-600 mb-3"></i><h3 class="font-black text-lg">Admin Access</h3><input type="password" id="admin-code-input" class="border p-3 rounded-xl my-3 text-center"><div><button onclick="closeAdminLogin()" class="px-4 py-2 text-sm">Close</button><button onclick="verifyAdminCode()" class="bg-red-600 text-white px-5 py-2 rounded-xl ml-2 text-sm">Unlock</button></div></div></div>
+    <div id="rating-modal" class="fixed inset-0 bg-black/50 hidden z-[200] flex items-center justify-center p-4"><div class="bg-white p-6 rounded-2xl max-w-md"><h3 class="font-black text-lg">Rate This Professional</h3><div class="flex justify-center gap-2 text-3xl my-4" id="rating-stars-mod"><i class="far fa-star cursor-pointer" onclick="setRating(1)"></i><i class="far fa-star" onclick="setRating(2)"></i><i class="far fa-star" onclick="setRating(3)"></i><i class="far fa-star" onclick="setRating(4)"></i><i class="far fa-star" onclick="setRating(5)"></i></div><textarea id="rating-comment" rows="2" placeholder="Share your experience..." class="w-full border rounded-xl p-3 text-sm"></textarea><button onclick="submitRating()" class="bg-emerald-600 text-white w-full py-2.5 rounded-xl font-black mt-3">Submit</button><button onclick="closeRatingModal()" class="w-full mt-2 text-slate-400 text-sm">Skip</button></div></div>
+    <div id="reviews-modal" class="fixed inset-0 bg-black/50 hidden z-[200] flex items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-lg w-full p-5 max-h-[80vh] overflow-auto"><div class="flex justify-between items-center mb-3"><h3 class="font-black text-lg">Customer Reviews</h3><button onclick="closeReviewsModal()" class="text-2xl">&times;</button></div><div id="reviews-list-modal" class="space-y-3"></div></div></div>
+
+    <!-- FIREBASE IMPORT + LOGIC WITH CLOUDINARY -->
+    <script>document.getElementById('uoo-year')?.append(String(new Date().getFullYear()));</script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, doc, onSnapshot, updateDoc, deleteDoc, arrayUnion, setDoc, getDoc, query, where, increment, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = { apiKey: "AIzaSyCdBDI74RVW9cf1zOVk5ltBNZa-lqn2sHI", authDomain: "kamm-kar.firebaseapp.com", projectId: "kamm-kar", storageBucket: "kamm-kar.firebasestorage.app", messagingSenderId: "204169677354", appId: "1:204169677354:web:3411a793504548bfcfd153" };
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appIdConst = "kamm-kar-pak-002";
+        const adminWhatsApp = "03455672710";
+        const supportNumber = "923455672710";
+        
+        // Cloudinary Configuration
+        const CLOUDINARY_CLOUD_NAME = "dmikqzfuu";
+        const CLOUDINARY_UPLOAD_PRESET = "kammkar";
+        const CLOUDINARY_API_KEY = "688587287569421";
+        
+        let allWorkers = [], isAdminActive = false, currentWorkerId = null, selectedRating = 0;
+        let selectedImages = [];
+        let currentGalleryImages = [];
+        let currentGalleryIndex = 0;
+        
+        const pakCities = ["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Gujranwala","Sialkot","Peshawar","Quetta","Bahawalpur","Sargodha","Sukkur","Hyderabad","Abbottabad","Mardan","Mingora","Nawabshah","Mirpur Khas","Rahim Yar Khan","Dera Ghazi Khan","Dera Ismail Khan","Chiniot","Jhang","Kasur","Okara","Sahiwal","Sheikhupura","Toba Tek Singh","Vehari","Gujrat","Hafizabad","Mandi Bahauddin","Narowal","Chakwal","Jhelum","Attock","Kohat","Bannu","Swabi","Charsadda","Nowshera","Swat","Haripur","Mansehra","Batagram","Kohistan","Gilgit","Skardu","Hunza","Ghanche","Shigar","Astore","Diamer","Ghizer","Chitral","Upper Dir","Lower Dir","Malakand","Buner","Shangla","Torghar","Lakki Marwat","Tank","Karak","Hangu","Orakzai","Kurram","North Waziristan","South Waziristan","Zhob","Loralai","Killa Abdullah","Pishin","Chaman","Nushki","Khuzdar","Lasbela","Hub","Gwadar","Turbat","Panjgur","Kech","Awaran","Kalat","Mastung","Sibi","Jafarabad","Nasirabad","Barkhan","Musakhel","Sherani","Kohlu","Dera Bugti","Sohbatpur","Umerkot","Tharparkar","Badin","Thatta","Sujawal","Tando Allahyar","Tando Muhammad Khan","Matiari","Jamshoro","Dadu","Qambar Shahdadkot","Larkana","Shikarpur","Jacobabad","Kashmore","Ghotki","Khairpur","Sanghar","Naushahro Feroze","Shaheed Benazirabad","Karachi Central","Karachi East","Karachi South","Karachi West","Malir","Korangi","Bahawalnagar","Pakpattan","Lodhran","Khanewal","Muzaffargarh","Layyah","Bhakkar","Khushab","Mianwali","Talagang","Rawalpindi Cantt","Murree","Kahuta","Taxila","Wah Cantt","Nankana Sahib","Faisalabad Jaranwala","Samundri","Tandlianwala","Kamalia","Pattoki","Renala Khurd","Daska","Pasrur","Zafarwal","Jalalpur Jattan","Kharian","Kunjah","Lalamusa","Wazirabad","Gujrat Jalalpur","Phalia","Mailsi","Dunyapur","Kot Addu","Alipur","Jampur","Rajanpur","Rojhan","Muzaffarabad AJK","Bagh","Rawalakot","Kotli","Mirpur AJK","Bhimber","Haveli","Neelum","Jhelum Valley","Sudhnati"];
+        const uniqueCities = [...new Set(pakCities)].sort();
+
+        // Gallery Functions
+        window.openGallery = (images, index) => {
+            if (!images || images.length === 0) return;
+            currentGalleryImages = images;
+            currentGalleryIndex = index;
+            document.getElementById('gallery-img').src = images[index];
+            document.getElementById('gallery-counter').innerText = `${index+1} / ${images.length}`;
+            document.getElementById('gallery-modal').classList.add('active');
+        };
+        
+        window.closeGallery = () => {
+            document.getElementById('gallery-modal').classList.remove('active');
+        };
+        
+        window.prevGalleryImage = () => {
+            if (currentGalleryIndex > 0) {
+                currentGalleryIndex--;
+                document.getElementById('gallery-img').src = currentGalleryImages[currentGalleryIndex];
+                document.getElementById('gallery-counter').innerText = `${currentGalleryIndex+1} / ${currentGalleryImages.length}`;
+            }
+        };
+        
+        window.nextGalleryImage = () => {
+            if (currentGalleryIndex < currentGalleryImages.length - 1) {
+                currentGalleryIndex++;
+                document.getElementById('gallery-img').src = currentGalleryImages[currentGalleryIndex];
+                document.getElementById('gallery-counter').innerText = `${currentGalleryIndex+1} / ${currentGalleryImages.length}`;
+            }
+        };
+        
+        // Image Preview
+        window.previewImages = (input) => {
+            const container = document.getElementById('image-preview-container');
+            container.innerHTML = '';
+            selectedImages = [];
+            
+            const files = Array.from(input.files);
+            if (files.length > 4) {
+                alert("Maximum 4 images allowed!");
+                input.value = '';
+                return;
+            }
+            
+            files.forEach((file, idx) => {
+                if (!file.type.match('image.*')) return;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    selectedImages.push({ file, dataUrl: e.target.result, index: idx });
+                    const div = document.createElement('div');
+                    div.className = 'image-preview';
+                    div.innerHTML = `<img src="${e.target.result}" class="w-20 h-20 object-cover rounded-lg border"><span class="remove-img" onclick="removeImage(${idx})">&times;</span>`;
+                    container.appendChild(div);
+                };
+                reader.readAsDataURL(file);
+            });
+        };
+        
+        window.removeImage = (index) => {
+            selectedImages = selectedImages.filter(img => img.index !== index);
+            const container = document.getElementById('image-preview-container');
+            container.innerHTML = '';
+            selectedImages.forEach(img => {
+                const div = document.createElement('div');
+                div.className = 'image-preview';
+                div.innerHTML = `<img src="${img.dataUrl}" class="w-20 h-20 object-cover rounded-lg border"><span class="remove-img" onclick="removeImage(${img.index})">&times;</span>`;
+                container.appendChild(div);
+            });
+            if (selectedImages.length === 0) {
+                document.getElementById('gig-images').value = '';
+            }
+        };
+        
+        // Upload to Cloudinary
+        async function uploadToCloudinary(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+            formData.append('api_key', CLOUDINARY_API_KEY);
+            
+            const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+                method: 'POST',
+                body: formData
+            });
+            
+            const data = await response.json();
+            return data.secure_url;
+        }
+        
+        async function uploadMultipleImages(images) {
+            const urls = [];
+            const progressContainer = document.getElementById('upload-progress-container');
+            const progressBar = document.getElementById('upload-progress-bar');
+            const progressText = document.getElementById('upload-progress-text');
+            
+            if (images.length > 0) {
+                progressContainer.classList.remove('hidden');
+                for (let i = 0; i < images.length; i++) {
+                    const percent = ((i + 1) / images.length) * 100;
+                    progressBar.style.width = `${percent}%`;
+                    progressText.innerText = `${Math.round(percent)}%`;
+                    const url = await uploadToCloudinary(images[i].file);
+                    urls.push(url);
+                }
+                setTimeout(() => progressContainer.classList.add('hidden'), 1000);
+            }
+            return urls;
+        }
+        
+        // Save Gig with Images
+        window.saveGigWithImages = async () => {
+            if(!auth.currentUser) return showPage('auth');
+            let finalCity = document.getElementById('manual-city-input').value.trim() || document.getElementById('gig-city-select').value;
+            if(!finalCity) return alert("Please select your city!");
+            
+            const submitBtn = document.getElementById('submit-gig-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Uploading...';
+            
+            let imageUrls = [];
+            if (selectedImages.length > 0) {
+                imageUrls = await uploadMultipleImages(selectedImages);
+            }
+            
+            const data = {
+                name: document.getElementById('gig-name').value,
+                skill: document.getElementById('gig-skill').value,
+                exp: document.getElementById('gig-exp').value || "1",
+                price: document.getElementById('gig-price').value || "500",
+                phone: document.getElementById('gig-phone').value,
+                bio: document.getElementById('gig-bio').value || "",
+                city: finalCity,
+                images: imageUrls,
+                thumbnail: imageUrls[0] || null,
+                ratings: [], avgRating: 0, userId: auth.currentUser.uid,
+                isVerified: false, isPinned: false, createdAt: Date.now(), views: 0
+            };
+            
+            if(!data.name || !data.phone) {
+                alert("Name and WhatsApp number required!");
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Post Service <i class="fas fa-arrow-right ml-2"></i>';
+                return;
+            }
+            
+            await addDoc(collection(db, 'artifacts', appIdConst, 'public', 'data', 'workers'), data);
+            alert(`Service posted successfully in ${data.city}!`);
+            
+            // Reset form
+            document.getElementById('gig-name').value = '';
+            document.getElementById('gig-phone').value = '';
+            document.getElementById('gig-bio').value = '';
+            document.getElementById('manual-city-input').value = '';
+            document.getElementById('image-preview-container').innerHTML = '';
+            document.getElementById('gig-images').value = '';
+            selectedImages = [];
+            
+            showPage('hire');
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Post Service <i class="fas fa-arrow-right ml-2"></i>';
+        };
+        
+        function generateReferralCode(uid) { return uid.substring(0, 8).toUpperCase(); }
+        
+        async function createUserReferralDoc(userId, userName, userPhone, referredBy = null) {
+            const referralCode = generateReferralCode(userId);
+            await setDoc(doc(db, 'referrals', userId), { userId, name: userName, phone: userPhone, referralCode, referredBy, totalReferrals: 0, referredUsers: [], createdAt: Date.now() });
+            if (referredBy) {
+                const referrerRef = doc(db, 'referrals', referredBy);
+                const referrerSnap = await getDoc(referrerRef);
+                if (referrerSnap.exists()) await updateDoc(referrerRef, { totalReferrals: increment(1), referredUsers: arrayUnion(userId) });
+            }
+        }
+        
+        async function checkAndUpdateReferral(referredCode, newUserId, newUserName, newUserPhone) {
+            if (!referredCode) { await createUserReferralDoc(newUserId, newUserName, newUserPhone, null); return false; }
+            const q = query(collection(db, 'referrals'), where('referralCode', '==', referredCode.toUpperCase()));
+            const querySnap = await getDocs(q);
+            if (!querySnap.empty) { await createUserReferralDoc(newUserId, newUserName, newUserPhone, querySnap.docs[0].id); return true; }
+            await createUserReferralDoc(newUserId, newUserName, newUserPhone, null);
+            return false;
+        }
+
+        window.showPage = (id) => { document.querySelectorAll('.page-section').forEach(p => p.classList.add('hidden')); document.getElementById(`page-${id}`).classList.remove('hidden'); window.scrollTo(0,0); if(id === 'profile' && auth.currentUser) loadUserProfile(); if(id === 'referral' && auth.currentUser) loadReferralPage(); };
+        
+        async function loadReferralPage() {
+            if (!auth.currentUser) { showPage('auth'); return; }
+            const data = await getDoc(doc(db, 'referrals', auth.currentUser.uid));
+            if (data.exists()) {
+                document.getElementById('user-referral-code').innerText = data.data().referralCode;
+                document.getElementById('total-referrals').innerText = data.data().totalReferrals || 0;
+                const fullLink = `${window.location.origin}${window.location.pathname}?ref=${data.data().referralCode}`;
+                document.getElementById('referral-full-link').innerHTML = fullLink;
+                const historyDiv = document.getElementById('referral-history-list');
+                if (data.data().referredUsers?.length) {
+                    historyDiv.innerHTML = data.data().referredUsers.map(uid => `<div class="flex justify-between items-center p-3 bg-slate-50 rounded-xl"><div><p class="font-bold text-sm">User joined</p><p class="text-xs text-emerald-600"><i class="fas fa-check-circle"></i> Registered via your invite</p></div></div>`).join('');
+                } else { historyDiv.innerHTML = '<p class="text-slate-400 text-center py-6"><i class="fas fa-users fa-2x mb-2 block"></i>No invites yet<br><span class="text-xs">Share your invite link!</span></p>'; }
+            } else { await createUserReferralDoc(auth.currentUser.uid, auth.currentUser.displayName || auth.currentUser.email, ''); loadReferralPage(); }
+        }
+        
+        window.copyReferralLink = () => { const link = document.getElementById('referral-full-link')?.innerText; if(link) { navigator.clipboard.writeText(link); alert(" Link copied!"); } };
+        window.shareOnWhatsApp = () => { const link = document.getElementById('referral-full-link')?.innerText; window.open(`https://wa.me/?text=${encodeURIComponent("Join me on UOO NEEDS — Kamm Kar services platform: " + link)}`, '_blank'); };
+        window.shareOnFacebook = () => { const link = document.getElementById('referral-full-link')?.innerText; window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`, '_blank'); };
+        window.shareOnTwitter = () => { const link = document.getElementById('referral-full-link')?.innerText; window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent("Join me on UOO NEEDS — Kamm Kar: " + link)}`, '_blank'); };
+        
+        window.toggleMobileMenu = () => document.getElementById('mobile-menu').classList.toggle('hidden');
+        window.checkAdminCode = () => { if(isAdminActive) showPage('admin'); else document.getElementById('admin-login-modal').classList.remove('hidden'); };
+        window.closeAdminLogin = () => document.getElementById('admin-login-modal').classList.add('hidden');
+        window.verifyAdminCode = () => { if(document.getElementById('admin-code-input').value === '626277') { isAdminActive=true; closeAdminLogin(); showPage('admin'); } else { alert("Wrong Code!"); } };
+        window.toggleVerification = async (id, cur) => { await updateDoc(doc(db, 'artifacts', appIdConst, 'public', 'data', 'workers', id), { isVerified: !cur }); };
+        window.togglePinned = async (id, cur) => { await updateDoc(doc(db, 'artifacts', appIdConst, 'public', 'data', 'workers', id), { isPinned: !cur }); };
+        window.deleteWorker = async (id) => { if(confirm("Delete this listing?")) await deleteDoc(doc(db, 'artifacts', appIdConst, 'public', 'data', 'workers', id)); };
+        
+        function populateCityDropdowns() {
+            const cityFilter = document.getElementById('city-filter');
+            const gigSelect = document.getElementById('gig-city-select');
+            if(cityFilter) cityFilter.innerHTML = '<option value="All">All Listed Cities</option>' + uniqueCities.map(c => `<option value="${c}">${c}</option>`).join('');
+            if(gigSelect) gigSelect.innerHTML = '<option value="">-- Select City --</option>' + uniqueCities.map(c => `<option value="${c}">${c}</option>`).join('');
+        }
+        
+        window.globalSearch = () => { const val = document.getElementById('home-search').value.trim().toLowerCase(); window.homeSearchTerm = val; showPage('hire'); applyFilters(); };
+        window.filterByCategory = (cat) => { showPage('hire'); document.getElementById('skill-filter').value = cat; applyFilters(); };
+        
+        function sortWorkers(workers, sortType) {
+            const sorted = [...workers];
+            if(sortType === 'price-low') return sorted.sort((a,b) => parseInt(a.price) - parseInt(b.price));
+            if(sortType === 'price-high') return sorted.sort((a,b) => parseInt(b.price) - parseInt(a.price));
+            if(sortType === 'rating') return sorted.sort((a,b) => (b.avgRating||0) - (a.avgRating||0));
+            return sorted.sort((a,b)=> (b.isPinned?1:0)-(a.isPinned?1:0));
+        }
+        
+        window.applyFilters = () => {
+            const city = document.getElementById('city-filter').value;
+            const skill = document.getElementById('skill-filter').value;
+            const sort = document.getElementById('sort-filter').value;
+            let filtered = allWorkers;
+            const term = (window.homeSearchTerm || '').trim().toLowerCase();
+            if(city !== 'All') filtered = filtered.filter(w => w.city === city);
+            if(skill !== 'All') filtered = filtered.filter(w => w.skill === skill);
+            if(term) filtered = filtered.filter(w => [w.name,w.city,w.skill,w.bio].some(v => String(v || '').toLowerCase().includes(term)));
+            filtered = sortWorkers(filtered, sort);
+            renderWorkers(filtered);
+            document.getElementById('worker-count').innerText = filtered.length;
+        };
+        
+        function renderWorkers(workers) {
+            const container = document.getElementById('worker-list');
+            if(!workers.length) { container.innerHTML = '<div class="col-span-full text-center py-16 text-slate-400 font-medium">No professionals found</div>'; return; }
+            container.innerHTML = workers.map(w => `
+                <div class="worker-card bg-white rounded-2xl shadow-lg border p-5 relative" onclick="openGigDetail('${w.id}')">
+                    ${w.isPinned ? '<div class="absolute -top-2 left-4"><span class="pinned-badge text-xs">Featured</span></div>' : ''}
+                    ${w.thumbnail ? `<img src="${w.thumbnail}" class="w-full h-40 object-cover rounded-xl mb-3" onerror="this.src='https://placehold.co/400x300?text=No+Image'">` : `<div class="w-full h-40 bg-slate-100 rounded-xl mb-3 flex items-center justify-center"><i class="fas fa-image text-4xl text-slate-300"></i></div>`}
+                    <div class="flex justify-between items-start"><div><h4 class="text-xl font-black">${w.name} ${w.isVerified ? '<i class="fas fa-check-circle blue-tick text-sm"></i>' : ''}</h4><span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full text-[10px] font-black inline-block mt-1">${w.skill}</span></div><div onclick="event.stopPropagation();openReviewsModal('${w.id}')" class="bg-slate-800 text-white px-3 py-1.5 rounded-xl text-center cursor-pointer"><span class="font-black"> ${w.avgRating?.toFixed(1)||0}</span><div class="text-[9px]">${w.ratings?.length||0} reviews</div></div></div>
+                    <div class="my-3 space-y-1 text-sm"><p><i class="fas fa-calendar-alt w-5 text-emerald-600 text-xs"></i> ${w.exp} years exp</p><p><i class="fas fa-map-marker-alt w-5 text-rose-500 text-xs"></i> ${w.city}</p>${w.bio ? `<p class="text-slate-500 text-xs italic">"${w.bio.substring(0,60)}${w.bio.length>60?'...':''}"</p>` : ''}</div>
+                    <div class="flex justify-between items-center pt-3 border-t"><div><span class="text-[10px] uppercase text-slate-400">Service fee</span><p class="text-xl font-black text-emerald-600">Rs.${w.price}</p></div><div class="flex gap-2"><button onclick="event.stopPropagation();handleHire('${w.id}','${w.phone}')" class="bg-emerald-600 text-white px-4 py-2 rounded-xl font-black text-sm flex gap-1 items-center"><i class="fab fa-whatsapp"></i>Contact</button></div></div>
+                </div>
+            `).join('');
+        }
+        
+        let currentDetailImages = [], currentDetailIndex = 0;
+        window.moveDetailImage = (step) => {
+            if (!currentDetailImages.length) return;
+            currentDetailIndex = (currentDetailIndex + step + currentDetailImages.length) % currentDetailImages.length;
+            const hero = document.getElementById('gig-detail-hero');
+            if (hero) hero.src = currentDetailImages[currentDetailIndex];
+            document.querySelectorAll('.detail-thumb').forEach((el,i)=>el.classList.toggle('active',i===currentDetailIndex));
+        };
+        window.uploadProfilePhoto = async (input) => {
+            const file = input.files?.[0]; if (!file || !auth.currentUser) return;
+            try {
+                const url = await uploadToCloudinary(file);
+                await updateProfile(auth.currentUser, { photoURL: url });
+                const img = document.getElementById('profile-avatar'); if (img) img.src = url;
+                alert('Profile photo updated successfully.');
+            } catch (e) { alert('Could not upload photo. Please check Cloudinary settings.'); }
+        };
+        window.toggleUserBan = async (uid, currentlyBanned) => {
+            if (!uid) return alert('This listing has no linked user account.');
+            const reason = currentlyBanned ? '' : (prompt('Enter ban reason (optional):') || 'Account restricted by admin');
+            try {
+                await setDoc(doc(db,'referrals',uid), { isBanned: !currentlyBanned, banReason: reason, bannedAt: !currentlyBanned ? Date.now() : null }, {merge:true});
+                allWorkers = allWorkers.map(w=>w.userId===uid?{...w,isBanned:!currentlyBanned}:w);
+                renderAdminTable(allWorkers);
+                alert(currentlyBanned ? 'Account unbanned.' : 'Account banned.');
+            } catch(e) { alert('Ban update failed. Check Firestore security rules.'); }
+        };
+        async function enforceBan(user) {
+            if (!user) return false;
+            try {
+                const snap = await getDoc(doc(db,'referrals',user.uid));
+                if (snap.exists() && snap.data().isBanned) {
+                    const reason = snap.data().banReason || 'Account restricted by admin';
+                    alert('BANNED BY USER LOG\n' + reason + '\nYou will be logged out.');
+                    await signOut(auth); showPage('auth'); return true;
+                }
+            } catch(e) { console.error('Ban status check failed',e); }
+            return false;
+        }
+
+        window.openGigDetail = (gigId) => {
+            const gig = allWorkers.find(w => w.id === gigId);
+            if (!gig) return;
+            const imgs = Array.isArray(gig.images) ? gig.images : (gig.thumbnail ? [gig.thumbnail] : []);
+            const safe = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            const hero = imgs[0] || ''; currentDetailImages = imgs; currentDetailIndex = 0;
+            document.getElementById('gig-detail-content').innerHTML = `
+              <div class="grid md:grid-cols-[1.05fr_.95fr] gap-6">
+                <div>
+                  ${hero ? `<div class="relative">
+                    <img id="gig-detail-hero" src="${safe(hero)}" class="w-full h-64 md:h-80 object-cover rounded-2xl bg-slate-100">
+                    ${imgs.length>1 ? `<button onclick="moveDetailImage(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 bg-black/60 text-white rounded-full w-10 h-10"><i class="fas fa-chevron-left"></i></button><button onclick="moveDetailImage(1)" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/60 text-white rounded-full w-10 h-10"><i class="fas fa-chevron-right"></i></button>` : ''}
+                    </div>` : `<div class="w-full h-64 md:h-80 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-300 text-6xl"><i class="fas fa-tools"></i></div>`}
+                  ${imgs.length>1 ? `<div class="flex gap-2 mt-3 overflow-x-auto pb-2">${imgs.map((im,i)=>`<img src="${safe(im)}" class="detail-thumb ${i===0?'active':''}" onclick="document.getElementById('gig-detail-hero').src='${safe(im)}';document.querySelectorAll('.detail-thumb').forEach(x=>x.classList.remove('active'));this.classList.add('active')">`).join('')}</div>` : ''}
+                </div>
+                <div>
+                  <div class="flex flex-wrap gap-2 mb-3">${gig.isPinned?'<span class="pinned-badge">FEATURED</span>':''}${gig.isVerified?'<span class="verified-badge">VERIFIED</span>':''}</div>
+                  <h2 class="text-3xl font-black text-slate-900">${safe(gig.name)}</h2>
+                  <span class="inline-block mt-2 bg-emerald-50 text-emerald-700 rounded-full px-3 py-1 text-xs font-black">${safe(gig.skill)}</span>
+                  <div class="grid grid-cols-2 gap-3 my-5">
+                    <div class="bg-slate-50 rounded-xl p-3"><p class="text-xs text-slate-400">Service fee</p><p class="text-xl font-black text-emerald-700">Rs. ${safe(gig.price || 'Contact')}</p></div>
+                    <div class="bg-slate-50 rounded-xl p-3"><p class="text-xs text-slate-400">Customer rating</p><p class="text-xl font-black"> ${Number(gig.avgRating||0).toFixed(1)} <span class="text-xs text-slate-400">(${(gig.ratings||[]).length})</span></p></div>
+                    <div class="bg-slate-50 rounded-xl p-3"><p class="text-xs text-slate-400">Experience</p><p class="font-bold">${safe(gig.exp||'1')} years</p></div>
+                    <div class="bg-slate-50 rounded-xl p-3"><p class="text-xs text-slate-400">Location</p><p class="font-bold">${safe(gig.city||'Pakistan')}</p></div>
+                  </div>
+                  <h4 class="font-black mb-2">About this service</h4>
+                  <p class="text-sm leading-7 text-slate-600 whitespace-pre-wrap">${safe(gig.bio || 'Contact this professional to discuss your service requirements.')}</p>
+                  <div class="flex flex-wrap gap-3 mt-6">
+                    <button onclick="handleHire('${safe(gig.id)}','${safe(gig.phone)}')" class="flex-1 bg-emerald-600 text-white px-5 py-3 rounded-xl font-black"><i class="fab fa-whatsapp mr-2"></i>Contact on WhatsApp</button>
+                    <button onclick="openReviewsModal('${safe(gig.id)}')" class="px-5 py-3 rounded-xl bg-slate-100 font-bold">Reviews</button>
+                  </div>
+                </div>
+              </div>`;
+            document.getElementById('gig-detail-modal').classList.add('active');
+        };
+        window.closeGigDetail = () => document.getElementById('gig-detail-modal')?.classList.remove('active');
+        
+        function updateHomepageStats(memberCount = null) {
+            const workers = Array.isArray(allWorkers) ? allWorkers : [];
+            const verified = workers.filter(w => w.isVerified === true).length;
+            const cities = new Set(workers.map(w => String(w.city || '').trim()).filter(Boolean)).size;
+            const reviews = workers.flatMap(w => Array.isArray(w.ratings) ? w.ratings : []);
+            const rating = reviews.length ? (reviews.reduce((sum, r) => sum + Number(r.stars || 0), 0) / reviews.length).toFixed(1) : '—';
+            const put = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = String(value); };
+            put('home-stat-experts', verified);
+            put('home-stat-cities', cities);
+            if (memberCount !== null) put('home-stat-members', memberCount);
+            put('home-stat-rating', rating);
+        }
+
+        function renderFeaturedWorkers() {
+            const container = document.getElementById('featured-workers-list');
+            if(!container) return;
+            const featured = allWorkers.filter(w => w.isPinned).slice(0,3);
+            if(featured.length) {
+                container.innerHTML = featured.map(w => `<div class="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl p-4 border-2 border-amber-200 cursor-pointer" onclick="openGigDetail('${w.id}')">${w.thumbnail ? `<img src="${w.thumbnail}" class="w-full h-32 object-cover rounded-lg mb-2">` : ''}<div class="flex items-center gap-3 mb-2"><i class="fas fa-crown text-amber-500 text-xl"></i><span class="font-black text-amber-800">${w.name}</span></div><p class="text-sm">${w.skill} • ${w.city}</p><p class="text-emerald-600 font-black mt-2">Rs.${w.price}/service</p><button onclick="event.stopPropagation();filterByCategory('${w.skill}')" class="mt-2 text-sm bg-emerald-600 text-white px-4 py-1.5 rounded-lg">Contact Now</button></div>`).join('');
+            } else { container.innerHTML = '<p class="text-slate-400 col-span-full text-center py-6">No featured professionals yet</p>'; }
+        }
+        
+        function renderAdminTable(workers) {
+            const tbody = document.getElementById('admin-worker-table');
+            if(!tbody) return;
+            tbody.innerHTML = workers.map(w => `<tr class="border-b"><td class="p-4"><p class="font-black text-sm">${w.name}</p><p class="text-[10px] text-slate-400">${w.skill}</p></td><td class="p-4 text-sm">${w.city}</td><td><button onclick="toggleVerification('${w.id}',${w.isVerified})" class="px-3 py-1 rounded-full text-xs ${w.isVerified ? 'bg-green-100 text-green-700' : 'bg-gray-100'}">${w.isVerified ? 'Verified' : 'Verify'}</button></td><td><button onclick="togglePinned('${w.id}',${w.isPinned})" class="px-3 py-1 rounded-full text-xs ${w.isPinned ? 'bg-amber-100 text-amber-700' : 'bg-gray-100'}">${w.isPinned ? 'Featured' : 'Pin'}</button></td><td><button onclick="toggleUserBan('${w.userId}',${!!w.isBanned})" class="px-3 py-1 rounded-full text-xs ${w.isBanned?'bg-red-100 text-red-700':'bg-slate-100 text-slate-700'}">${w.isBanned?'Unban':'Ban'}</button></td><td class="text-right"><button onclick="deleteWorker('${w.id}')" class="text-red-500 text-sm"><i class="fas fa-trash-alt"></i></button></td></tr>`).join('');
+            document.getElementById('stat-total-gigs') && (document.getElementById('stat-total-gigs').innerText = allWorkers.length);
+            document.getElementById('stat-verified') && (document.getElementById('stat-verified').innerText = allWorkers.filter(w=>w.isVerified).length);
+            document.getElementById('stat-total-users') && (document.getElementById('stat-total-users').innerText = [...new Set(allWorkers.map(w=>w.userId))].length);
+            document.getElementById('stat-referrals') && (document.getElementById('stat-referrals').innerText = allWorkers.reduce((sum,w)=>sum+(w.referralCount||0),0));
+        }
+        
+        window.filterAdminTable = (val) => { const filtered = allWorkers.filter(w => w.name.toLowerCase().includes(val)||w.city.toLowerCase().includes(val)||w.skill.toLowerCase().includes(val)); renderAdminTable(filtered); };
+        
+        window.handleHire = async (id, phone) => { 
+            if(!auth.currentUser) return showPage('auth'); 
+            currentWorkerId=id;
+            await updateDoc(doc(db, 'artifacts', appIdConst, 'public', 'data', 'workers', id), { views: increment(1) });
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent("Hello! I found your service on UOO NEEDS (Kamm Kar). I would like to discuss your service.\nالسلام علیکم! مجھے آپ کی سروس UOO NEEDS (Kamm Kar) پر ملی ہے۔ میں آپ کی سروس کے بارے میں بات کرنا چاہتا/چاہتی ہوں۔")}`,'_blank'); 
+            setTimeout(()=>openRatingModal(id),3000); 
+        };
+        
+        window.openRatingModal = (id) => { currentWorkerId=id; selectedRating=0; document.querySelectorAll('#rating-stars-mod i').forEach(i=>i.className='far fa-star cursor-pointer'); document.getElementById('rating-modal').classList.remove('hidden'); };
+        window.setRating=(num)=>{ selectedRating=num; const stars=document.querySelectorAll('#rating-stars-mod i'); stars.forEach((s,i)=>{ if(i<num) s.className='fas fa-star text-yellow-500 cursor-pointer'; else s.className='far fa-star cursor-pointer'; }); };
+        window.submitRating=async()=>{ if(!selectedRating) return alert("Please select a rating"); const comment=document.getElementById('rating-comment').value; const worker=allWorkers.find(w=>w.id===currentWorkerId); const newRating={ userId:auth.currentUser?.uid, userName:auth.currentUser?.displayName||"Client", stars:selectedRating, comment, date:Date.now() }; const updated=[...(worker.ratings||[]), newRating]; const avg=updated.reduce((a,b)=>a+b.stars,0)/updated.length; await updateDoc(doc(db,'artifacts',appIdConst,'public','data','workers',currentWorkerId),{ ratings:arrayUnion(newRating), avgRating:avg }); closeRatingModal(); alert("Thank you for your feedback!"); };
+        window.closeRatingModal=()=>document.getElementById('rating-modal').classList.add('hidden');
+        window.openReviewsModal=(id)=>{ const w=allWorkers.find(w=>w.id===id); const listDiv=document.getElementById('reviews-list-modal'); if(!w.ratings?.length) listDiv.innerHTML='<p class="text-center text-slate-400 py-6">No reviews yet</p>'; else listDiv.innerHTML=w.ratings.map(r=>`<div class="bg-slate-50 p-3 rounded-xl"><div class="flex justify-between"><span class="font-black text-sm">${r.userName}</span><span class="text-yellow-500 text-sm"> ${r.stars}</span></div><p class="text-xs text-slate-600 mt-1">${r.comment||"Great service!"}</p></div>`).join(''); document.getElementById('reviews-modal').classList.remove('hidden'); };
+        window.closeReviewsModal=()=>document.getElementById('reviews-modal').classList.add('hidden');
+        window.openPromoModal=(id)=>{ currentWorkerId=id; document.getElementById('promo-modal').classList.remove('hidden'); };
+        window.closePromoModal=()=>document.getElementById('promo-modal').classList.add('hidden');
+        window.selectPromoPlan=(plan,price)=>{ const worker=allWorkers.find(w=>w.id===currentWorkerId); if(!worker) return; const msg=`UOO NEEDS - Featured Post Request\nName: ${worker.name}\nService: ${worker.skill}\nListing ID: ${worker.id}\nSelected plan: ${plan}\nPrice: Rs. ${price}\n\nHello! I want to feature my post on UOO NEEDS. Please guide me about payment and activation.\n\nالسلام علیکم! میں UOO NEEDS پر اپنی پوسٹ فیچر کروانا چاہتا/چاہتی ہوں۔ براہِ کرم ادائیگی اور پوسٹ فعال کرنے کے طریقۂ کار سے آگاہ کریں۔\n\nPlan: ${plan} — Rs. ${price}`; window.open(`https://wa.me/923455672710?text=${encodeURIComponent(msg)}`,'_blank'); closePromoModal(); };
+        window.openSupportChat = () => { window.open(`https://wa.me/923455672710?text=${encodeURIComponent("Hello! I need help with UOO NEEDS (Kamm Kar).\nالسلام علیکم! مجھے UOO NEEDS (Kamm Kar) کے بارے میں مدد چاہیے۔")}`, '_blank'); };
+        
+        async function loadUserProfile() {
+            if(!auth.currentUser) { showPage('auth'); return; }
+            document.getElementById('profile-user-name').innerText = auth.currentUser.displayName || auth.currentUser.email.split('@')[0];
+            document.getElementById('profile-user-email').innerText = auth.currentUser.email;
+            const avatar = document.getElementById('profile-avatar'); if (avatar) avatar.src = auth.currentUser.photoURL || 'https://placehold.co/160x160?text=Profile';
+            const userGigs = allWorkers.filter(w => w.userId === auth.currentUser.uid);
+            document.getElementById('profile-gig-count').innerText = userGigs.length;
+            let totalReviews = 0, totalStars = 0, totalViews = 0;
+            userGigs.forEach(gig => { if(gig.ratings?.length) { totalReviews += gig.ratings.length; totalStars += gig.ratings.reduce((sum, r) => sum + r.stars, 0); } totalViews += gig.views || 0; });
+            document.getElementById('profile-review-count').innerText = totalReviews;
+            document.getElementById('profile-avg-rating').innerText = totalReviews > 0 ? (totalStars / totalReviews).toFixed(1) : "0.0";
+            document.getElementById('profile-views-count').innerText = totalViews;
+            const userRef = doc(db, 'referrals', auth.currentUser.uid);
+            const userSnap = await getDoc(userRef);
+            if(userSnap.exists() && userSnap.data().phone) document.getElementById('profile-user-phone').innerText = userSnap.data().phone;
+            renderUserGigs(userGigs);
+        }
+        
+        function renderUserGigs(gigs) {
+            const container = document.getElementById('my-gigs-list');
+            if(!gigs.length) { container.innerHTML = `<div class="col-span-full text-center py-12"><div class="bg-white rounded-2xl p-8 shadow-sm border"><i class="fas fa-box-open text-4xl text-slate-300 mb-3"></i><p class="text-slate-400 font-medium">No service listings yet</p><button onclick="showPage('post-gig')" class="mt-4 bg-emerald-600 text-white px-6 py-2 rounded-xl font-black text-sm">Create Your First Listing</button></div></div>`; return; }
+            container.innerHTML = gigs.map(gig => `<div class="bg-white rounded-xl shadow-lg border p-4 relative cursor-pointer" onclick="openGigDetail('${gig.id}')">${gig.isPinned ? '<div class="absolute -top-2 left-3"><span class="pinned-badge text-[9px]">Featured</span></div>' : ''}${gig.thumbnail ? `<img src="${gig.thumbnail}" class="w-full h-36 object-cover rounded-lg mb-2">` : `<div class="w-full h-36 bg-slate-100 rounded-lg mb-2 flex items-center justify-center"><i class="fas fa-image text-3xl text-slate-300"></i></div>`}<div class="flex justify-between items-start"><div><h4 class="text-lg font-black">${gig.name} ${gig.isVerified ? '<i class="fas fa-check-circle blue-tick text-xs"></i>' : ''}</h4><span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full text-[9px] font-black inline-block mt-1">${gig.skill}</span></div><div class="bg-slate-800 text-white px-2 py-1 rounded-lg text-center"><span class="text-sm font-black"> ${gig.avgRating?.toFixed(1)||0}</span><div class="text-[8px]">${gig.ratings?.length||0} reviews</div></div></div><div class="my-2 space-y-1 text-xs"><p><i class="fas fa-calendar-alt w-4 text-emerald-600"></i> ${gig.exp} years exp</p><p><i class="fas fa-map-marker-alt w-4 text-rose-500"></i> ${gig.city}</p><p><i class="fas fa-eye w-4 text-blue-500"></i> ${gig.views || 0} views</p></div><div class="flex justify-between items-center pt-3 border-t mt-2"><div><span class="text-[9px] uppercase text-slate-400">Service fee</span><p class="text-lg font-black text-emerald-600">Rs.${gig.price}</p></div><div class="flex gap-2"><button onclick="event.stopPropagation();openPromoModal('${gig.id}')" class="feature-post-btn bg-amber-500 hover:bg-amber-600 text-white px-4 py-2.5 rounded-xl text-xs font-black shadow-md" aria-label="Feature your post"> <i class="fas fa-bullhorn mr-1"></i> Feature your post</button><button onclick="event.stopPropagation();deleteWorker('${gig.id}')" class="bg-red-100 p-1.5 rounded-lg"><i class="fas fa-trash text-red-600 text-xs"></i></button></div></div></div>`).join('');
+        }
+        
+        let authMode='login';
+        window.toggleAuthMode=(mode)=>{ authMode=mode; document.getElementById('signup-fields').classList.toggle('hidden',mode==='login'); document.getElementById('auth-submit-btn').innerText=mode==='login'?'Login':'Register'; };
+        
+        window.handleAuth=async(e)=>{ 
+            e.preventDefault(); 
+            const email=document.getElementById('auth-email').value; 
+            const pass=document.getElementById('auth-password').value; 
+            const name=document.getElementById('auth-name')?.value;
+            const phone=document.getElementById('auth-phone')?.value;
+            const referralCode = document.getElementById('referral-code-input')?.value;
+            try{ 
+                if(authMode==='signup'){ 
+                    const res=await createUserWithEmailAndPassword(auth,email,pass); 
+                    await updateProfile(res.user,{displayName:name});
+                    await checkAndUpdateReferral(referralCode, res.user.uid, name, phone);
+                } else { await signInWithEmailAndPassword(auth,email,pass); }
+                showPage('home'); 
+            } catch(err){ alert(err.message); } 
+        };
+        window.logout=()=>signOut(auth);
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const refCode = urlParams.get('ref');
+        if (refCode) sessionStorage.setItem('pendingReferral', refCode);
+        const pendingRef = sessionStorage.getItem('pendingReferral');
+        if (pendingRef && document.getElementById('referral-code-input')) document.getElementById('referral-code-input').value = pendingRef;
+        
+        onAuthStateChanged(auth,async (user)=>{
+            if (user && await enforceBan(user)) return;
+            const deskDiv=document.getElementById('auth-buttons-desktop'); 
+            const mobDiv=document.getElementById('auth-buttons-mobile');
+            if(user){ 
+                deskDiv.innerHTML=`<button onclick="showPage('post-gig')" class="bg-white text-emerald-700 px-5 py-2 rounded-xl font-black text-sm shadow-md hover:bg-emerald-50 transition">Post Service</button><button onclick="logout()" class="ml-2 text-white/80 hover:text-white"><i class="fas fa-sign-out-alt"></i></button>`; 
+                mobDiv.innerHTML=`<button onclick="showPage('post-gig');toggleMobileMenu()" class="w-full bg-white text-emerald-700 py-3 rounded-xl font-black text-sm"> Post Service</button><button onclick="logout();toggleMobileMenu()" class="w-full bg-rose-500/30 py-3 rounded-xl font-black text-sm mt-2"> Logout</button>`;
+            } else { 
+                deskDiv.innerHTML=`<button onclick="showPage('auth')" class="bg-white text-emerald-700 px-6 py-2 rounded-xl font-black text-sm shadow-md">Login</button>`; 
+                mobDiv.innerHTML=`<button onclick="showPage('auth')" class="w-full bg-white text-emerald-700 py-3 rounded-xl font-black text-sm"> Login</button>`;
+            }
+        });
+        
+        onSnapshot(collection(db,'artifacts',appIdConst,'public','data','workers'),(snap)=>{ 
+            allWorkers=snap.docs.map(d=>({id:d.id,...d.data()})); 
+            applyFilters(); 
+            renderFeaturedWorkers();
+            updateHomepageStats();
+            renderAdminTable(allWorkers); 
+            document.getElementById('loading-overlay')?.classList.add('hidden');
+            if(auth.currentUser && document.getElementById('page-profile') && !document.getElementById('page-profile').classList.contains('hidden')) loadUserProfile();
+        });
+        
+        // Also listen for users collection to update stats
+        onSnapshot(collection(db, 'referrals'), (snap) => {
+            const totalUsers = snap.docs.length;
+            updateHomepageStats(totalUsers);
+            const bannedIds = new Set(snap.docs.filter(d => d.data().isBanned === true).map(d => d.id));
+            allWorkers = allWorkers.map(w => ({...w, isBanned: bannedIds.has(w.userId)}));
+            document.getElementById('stat-total-users') && (document.getElementById('stat-total-users').innerText = totalUsers);
+            renderAdminTable(allWorkers);
+        });
+        
+        populateCityDropdowns();
+        document.getElementById('home-search')?.addEventListener('keydown', (e)=>{ if(e.key==='Enter') globalSearch(); });
+        document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ closeGigDetail(); closeGallery(); } });
+        document.getElementById('gig-city-select')?.addEventListener('change',(e)=>{ if(e.target.value) document.getElementById('manual-city-input').value=e.target.value; });
+        setTimeout(() => sessionStorage.removeItem('pendingReferral'), 5000);
+    </script>
+</body>
+</html>
